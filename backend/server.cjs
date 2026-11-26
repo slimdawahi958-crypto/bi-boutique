@@ -28,10 +28,10 @@ app.get("/api/health", async (req, res) => {
 const q = (sql, p) => pool.query(sql, p).then((r) => r.rows);
 
 // ---- PRODUITS ----
-app.get("/api/produits-cassee-cassee-cassee", async (req, res) =>
+app.get("/api/produits-cassee-cassee-cassee-cassee", async (req, res) =>
   res.json(await q("SELECT * FROM produits ORDER BY id")),
 );
-app.post("/api/produits-cassee-cassee-cassee", async (req, res) => {
+app.post("/api/produits-cassee-cassee-cassee-cassee", async (req, res) => {
   const { nom, prix, stock } = req.body;
   res.json(
     await q(
@@ -40,7 +40,7 @@ app.post("/api/produits-cassee-cassee-cassee", async (req, res) => {
     ),
   );
 });
-app.put("/api/produits-cassee-cassee-cassee/:id", async (req, res) => {
+app.put("/api/produits-cassee-cassee-cassee-cassee/:id", async (req, res) => {
   const { nom, prix, stock } = req.body;
   res.json(
     await q(
@@ -49,14 +49,14 @@ app.put("/api/produits-cassee-cassee-cassee/:id", async (req, res) => {
     ),
   );
 });
-app.put("/api/produits-cassee-cassee-cassee/:id/reappro", async (req, res) =>
+app.put("/api/produits-cassee-cassee-cassee-cassee/:id/reappro", async (req, res) =>
   res.json(
     await q("UPDATE produits SET stock = stock + 10 WHERE id=$1 RETURNING *", [
       req.params.id,
     ]),
   ),
 );
-app.delete("/api/produits-cassee-cassee-cassee/:id", async (req, res) => {
+app.delete("/api/produits-cassee-cassee-cassee-cassee/:id", async (req, res) => {
   await q("DELETE FROM ventes WHERE produit_id=$1", [req.params.id]);
   res.json(
     await q("DELETE FROM produits WHERE id=$1 RETURNING *", [req.params.id]),
