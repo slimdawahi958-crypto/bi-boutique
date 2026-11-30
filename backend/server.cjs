@@ -16,16 +16,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// --- MODIFICATION 2 : Ajout de la route de santé (Health Check) ---
-app.get("/api/health", async (req, res) => {
-  try {
-    await pool.query("SELECT 1");
-    res.json({ status: "UP" });
-  } catch (error) {
-    res.status(500).json({ status: "DOWN", error: error.message });
-  }
-});
-
 const q = (sql, p) => pool.query(sql, p).then((r) => r.rows);
 
 // ---- PRODUITS ----
@@ -119,3 +109,4 @@ app.get("/api/stats", async (req, res) => {
 // --- MODIFICATION 3 : Port dynamique ---
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));
+// Fix cache Docker
