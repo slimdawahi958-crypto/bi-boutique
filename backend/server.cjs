@@ -15,23 +15,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// --- MODIFICATION 2 : Ajout de la route de santé (Health Check) ---
-app.get("/api/health", async (req, res) => {
-  try {
-    await pool.query("SELECT 1");
-    res.json({ status: "UP" });
-  } catch (error) {
-    res.status(500).json({ status: "DOWN", error: error.message });
-  }
-});
-
 const q = (sql, p) => pool.query(sql, p).then((r) => r.rows);
 
 // ---- PRODUITS ----
-app.get("/api/produits-cassee-cassee-cassee-cassee", async (req, res) =>
+app.get("/api/produits", async (req, res) =>
   res.json(await q("SELECT * FROM produits ORDER BY id")),
 );
-app.post("/api/produits-cassee-cassee-cassee-cassee", async (req, res) => {
+app.post("/api/produits", async (req, res) => {
   const { nom, prix, stock } = req.body;
   res.json(
     await q(
@@ -40,7 +30,7 @@ app.post("/api/produits-cassee-cassee-cassee-cassee", async (req, res) => {
     ),
   );
 });
-app.put("/api/produits-cassee-cassee-cassee-cassee/:id", async (req, res) => {
+app.put("/api/produits/:id", async (req, res) => {
   const { nom, prix, stock } = req.body;
   res.json(
     await q(
@@ -49,14 +39,14 @@ app.put("/api/produits-cassee-cassee-cassee-cassee/:id", async (req, res) => {
     ),
   );
 });
-app.put("/api/produits-cassee-cassee-cassee-cassee/:id/reappro", async (req, res) =>
+app.put("/api/produits/:id/reappro", async (req, res) =>
   res.json(
     await q("UPDATE produits SET stock = stock + 10 WHERE id=$1 RETURNING *", [
       req.params.id,
     ]),
   ),
 );
-app.delete("/api/produits-cassee-cassee-cassee-cassee/:id", async (req, res) => {
+app.delete("/api/produits/:id", async (req, res) => {
   await q("DELETE FROM ventes WHERE produit_id=$1", [req.params.id]);
   res.json(
     await q("DELETE FROM produits WHERE id=$1 RETURNING *", [req.params.id]),
