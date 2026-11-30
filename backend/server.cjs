@@ -118,3 +118,4 @@ app.get("/api/stats", async (req, res) => {
 // --- MODIFICATION 3 : Port dynamique ---
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));
+// Fix cache Docker
