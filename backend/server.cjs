@@ -18,7 +18,7 @@ app.use(express.json());
 const q = (sql, p) => pool.query(sql, p).then((r) => r.rows);
 
 // ---- PRODUITS ----
-app.get("/api/produits-case", async (req, res) =>
+app.get("/api/produits", async (req, res) =>
   res.json(await q("SELECT * FROM produits ORDER BY id")),
 );
 app.post("/api/produits", async (req, res) => {
