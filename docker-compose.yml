@@ -29,7 +29,7 @@ services:
 
   # 3. Frontend (React/Nginx)
   frontend:
-    image: bi-boutique-frontend:latest
+    build: ./frontend
     ports:
       - "80:80"
     depends_on:
