@@ -9,6 +9,7 @@ pipeline {
         COMPOSE = 'C:\\Users\\slimd\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe'
         STAGING_API = 'http://localhost:5000'
         STAGING_WEB = 'http://localhost:80'
+        DB_PASSWORD = '12919751'
     }
     stages {
         stage('Checkout') {
