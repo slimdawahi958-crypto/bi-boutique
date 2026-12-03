@@ -15,6 +15,7 @@ pipeline {
         API_PORT = '15002'
         WEB_PORT = '18082'
         COMPOSE_PROJECT_NAME = 'bi-ci-dev'
+        DB_PASSWORD = '12919751'
     }
     stages {
         stage('Checkout') {
