@@ -66,3 +66,4 @@ if ($id) {
 "RESULTAT GLOBAL: $status" | Add-Content $Out
 Get-Content $Out
 if ($status -eq "PASSED") { exit 0 } else { exit 1 }
+# Test ajoute par Iteb
