@@ -11,3 +11,4 @@ COPY --from=builder /app/server.cjs ./
 USER node
 EXPOSE 5000
 CMD ["node", "server.cjs"]
+

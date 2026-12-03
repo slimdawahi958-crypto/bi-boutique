@@ -10,11 +10,7 @@ function App() {
   const [page, setPage] = useState("dashboard");
   return (
     <div className="container py-3">
-<<<<<<< HEAD
       <h1 className="h1">📊 VisiShop - vidéo</h1>
-=======
-      <h1 className="h1">📊 VisiShop - version vidéo</h1>
->>>>>>> main
       <Menu page={page} setPage={setPage} />
       {page === "dashboard" && <Dashboard />}
       {page === "produits" && <Produits />}
