@@ -11,12 +11,13 @@ pipeline {
         DOCKER = 'C:\\Users\\slimd\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
         COMPOSE = 'C:\\Users\\slimd\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe'
         HUB_USER = 'slim12'
-        IMAGE_TAG = "${env.TAG_NAME ?: 'build-' + env.BUILD_NUMBER}"
+        IMAGE_TAG = "${env.TAG_NAME ?: (env.GIT_BRANCH ? env.GIT_BRANCH.replace('origin/tags/', '').replace('refs/tags/', '') : 'build-' + env.BUILD_NUMBER)}"
         BACKEND_IMAGE = "${HUB_USER}/bi-boutique-backend:${IMAGE_TAG}"
         FRONTEND_IMAGE = "${HUB_USER}/bi-boutique-frontend:${IMAGE_TAG}"
         API_PORT = '15003'
         WEB_PORT = '18083'
         COMPOSE_PROJECT_NAME = 'bi-ci-release'
+        DB_PASSWORD = '12919751'
     }
     stages {
         stage('Checkout') {
