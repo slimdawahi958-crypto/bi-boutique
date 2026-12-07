@@ -21,7 +21,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
+                checkout scm: [$class: 'GitSCM', userRemoteConfigs: [[url: 'https://github.com/slimdawahi958-crypto/bi-boutique.git']], branches: [[name: "refs/tags/${params.TAG_NAME}"]]]
             }
         }
         stage('Setup') {
