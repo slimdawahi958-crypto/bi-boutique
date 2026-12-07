@@ -44,18 +44,15 @@ pipeline {
                         name 'NODE_VERSION'
                         values '20', '22'
                     }
+                    axis {
+                        name 'COMPONENT'
+                        values 'backend', 'frontend'
+                    }
                 }
                 stages {
                     stage('Build images') {
                         steps {
-                            parallel(
-                                "Backend": {
-                                    bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-backend:dev-node%NODE_VERSION% ./backend'
-                                },
-                                "Frontend": {
-                                    bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-frontend:dev-node%NODE_VERSION% ./frontend'
-                                }
-                            )
+                            bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-%COMPONENT%:dev-node%NODE_VERSION% ./%COMPONENT%'
                         }
                     }
                 }
