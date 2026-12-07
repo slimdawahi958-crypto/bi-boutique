@@ -10,7 +10,7 @@ function App() {
   const [page, setPage] = useState("dashboard");
   return (
     <div className="container py-3">
-      <h1 className="h1">📊 VisiShop</h1>
+      <h1 className="h1">📊 VisiShop - version test</h1>
       <Menu page={page} setPage={setPage} />
       {page === "dashboard" && <Dashboard />}
       {page === "produits" && <Produits />}
@@ -21,3 +21,4 @@ function App() {
   );
 }
 export default App;
+// version test
