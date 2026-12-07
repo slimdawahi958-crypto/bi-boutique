@@ -48,8 +48,14 @@ pipeline {
                 stages {
                     stage('Build images') {
                         steps {
-                            bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-backend:dev-node%NODE_VERSION% ./backend'
-                            bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-frontend:dev-node%NODE_VERSION% ./frontend'
+                            parallel(
+                                "Backend": {
+                                    bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-backend:dev-node%NODE_VERSION% ./backend'
+                                },
+                                "Frontend": {
+                                    bat '"%DOCKER%" build --build-arg NODE_VERSION=%NODE_VERSION% -t bi-boutique-frontend:dev-node%NODE_VERSION% ./frontend'
+                                }
+                            )
                         }
                     }
                 }

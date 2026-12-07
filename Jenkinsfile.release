@@ -46,11 +46,19 @@ pipeline {
         }
         stage('Build') {
             steps {
-                dir('frontend') {
-                    bat 'npm run build'
-                }
-                bat '"%DOCKER%" build -t %BACKEND_IMAGE% ./backend'
-                bat '"%DOCKER%" build -t %FRONTEND_IMAGE% ./frontend'
+                parallel(
+                    "Compilation React": {
+                        dir('frontend') {
+                            bat 'npm run build'
+                        }
+                    },
+                    "Image Backend": {
+                        bat '"%DOCKER%" build -t %BACKEND_IMAGE% ./backend'
+                    },
+                    "Image Frontend": {
+                        bat '"%DOCKER%" build -t %FRONTEND_IMAGE% ./frontend'
+                    }
+                )
             }
         }
         stage('Run (Docker)') {
